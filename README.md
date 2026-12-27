@@ -10,6 +10,10 @@ The server accepts multiple TCP client connections simultaneously and allows use
 
 The server is compatible with standard IRC clients (such as HexChat or irssi) and supports the mandatory commands and channel management features required by the 42 subject.
 
+![Two clients connected to the server: Sara creates the channel, Ali joins, they chat, and Ali is refused when he tries to kick her because he is not an operator](docs/demo.gif)
+
+Two raw connections to the server. Green is what each client types, white is what the server sends.
+
 ---
 
 ## Features
@@ -117,7 +121,18 @@ Example using HexChat:
 3. Set the server password to the password used when launching the server.
 4. Connect.
 
-After connecting, you can use commands such as:
+Or try it without an IRC client, as in the recording above:
+
+```bash
+nc 127.0.0.1 6667
+PASS password42
+NICK sara
+USER sara 0 * :Sara
+JOIN #42
+PRIVMSG #42 :hello everyone
+```
+
+In an IRC client, you can use commands such as:
 
 ```irc
 /join #42
@@ -159,6 +174,10 @@ Kick a user:
 ```
 
 Send a private message:
+
+```irc
+/msg Ali Hello!
+```
 
 ---
 
